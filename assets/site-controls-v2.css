@@ -1,0 +1,18 @@
+.site-header img[src*="iclab-header-202612.webp"] {
+  display:block; height:auto; aspect-ratio:8/3; object-fit:cover;
+  object-position:center 46%; border-radius:7px; filter:contrast(1.15) brightness(1.10);
+}
+.site-header nav a, .recruit a.contact {
+  border:1px solid #9eb1c480;
+  box-shadow:inset 0 1px 1px #ffffff90, inset 0 -2px 2px #17355124, 0 2px 0 #47688440, 0 4px 7px #102b4322;
+}
+.site-header nav {
+  padding-bottom:7px;
+}
+.recruit-row .research-film {
+  align-self:center; justify-self:center; width:min(100%,349px);
+  min-height:0; aspect-ratio:854/480;
+}
+.recruit-row .research-film img {
+  position:static; width:100%; height:auto; object-fit:contain;
+}
