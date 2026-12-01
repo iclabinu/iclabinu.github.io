@@ -1,6 +1,7 @@
 .site-header img[src*="iclab-header-202612.webp"] {
   display:block; height:auto; aspect-ratio:8/3; object-fit:cover;
-  object-position:center 46%; border-radius:7px; filter:contrast(1.15) brightness(1.10);
+  object-position:center 32%; border-radius:7px; filter:contrast(1.15) brightness(1.10);
+  box-shadow:0 -1px 0 #b9d1e8, 0 0 0 1px #496780, 0 2px 0 #18354e, 0 5px 9px #102b4345;
 }
 .site-header nav a, .recruit a.contact {
   border:1px solid #9eb1c480;
