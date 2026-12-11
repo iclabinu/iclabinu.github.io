@@ -130,7 +130,47 @@ body{overflow-x:clip}
   box-shadow: 0 2px 5px #163d6426;
 }
 .rep-badge span { color: #ffda78; }
-.lab-rep .address a { color: #185882; }
+.researcher-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 405px), 1fr));
+  gap: 20px;
+  margin: 15px 0 30px;
+}
+.researcher-grid .portrait {
+  display: grid;
+  grid-template-columns: clamp(90px, 12vw, 116px) minmax(0, 1fr);
+  gap: clamp(14px, 2vw, 24px);
+  align-items: center;
+  padding: 24px 20px;
+  text-align: left;
+}
+.member-photo { position: relative; }
+.member-photo img { margin: 0; width: 100%; height: auto; aspect-ratio: 116 / 156; }
+.member-photo .rep-badge {
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.member-info h3 { margin: 0 0 12px; font-size: 20px; }
+.member-info p, .member-info .address {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 9px;
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.member-info .detail-icon { width: 18px; height: 18px; margin: 2px 0 0; color: #216393; }
+.icon-calendar { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1'/%3E%3C/svg%3E"); }
+@media (max-width: 480px) {
+  .researcher-grid .portrait { grid-template-columns: 76px minmax(0, 1fr); padding: 20px 12px; gap: 12px; }
+  .member-info p, .member-info .address { font-size: 13px; gap: 5px; }
+  .member-info h3 { font-size: 18px; }
+  .member-photo .rep-badge { font-size: 11px; padding: 3px 7px; }
+}
 </style></head><body><main class="shell"><header class="site-header"><a href="index.html"><img src="assets/iclab-header-202612.webp?v=2" alt="Integrated Circuits Lab"></a><nav aria-label="Main navigation"><a href="index.html" >Home</a>
 <a href="research-area.html" >Research Area</a>
 <a href="pi.html" >PI</a>
@@ -139,4 +179,44 @@ body{overflow-x:clip}
 <a href="chip.html" >Chip</a>
 <a href="lectureseminar.html" >Seminar</a>
 <a href="gallery.html" >Gallery</a>
-<a href="contact.html" >Contact</a></nav></header><article class="catalog"><h1>Researchers</h1><h2 class="section-marker">Graduate Researchers</h2><h2 class="section-marker">Undergraduate Researchers</h2><div class="grid3"><section class="panel portrait lab-rep" id="yoobeen-kim"><img src="assets/8e1f57667f38e56d3d4e.jpg" alt="Yoobeen Kim"><h3>Yoobeen Kim</h3><span class="rep-badge" title="Lab Representative"><span aria-hidden="true">&#9733;</span>Lab Rep.</span><p>High-Speed LDO <br><small>2026. 03 - Present</small></p><p class="address"><a href="mailto:been0317@inu.ac.kr">been0317 (at) inu.ac.kr</a></p></section><section class="panel portrait"><img src="assets/e3c344c04fb382733c32.jpg" alt="Sieun Yu"><h3>Sieun Yu</h3><p>Energy-Efficient LDO <br><small>2026. 03 - Present</small></p><p class="address">usa3767 (at) inu.ac.kr</p></section><section class="panel portrait"><img src="assets/150703c94b342724e71d.jpg" alt="Eunjeong Jang"><h3>Eunjeong Jang</h3><p>High-Speed &amp; High-Resolution ADC <br><small>2026. 03 - Present</small></p><p class="address">202201230 (at) inu.ac.kr</p></section><section class="panel portrait"><img src="assets/cd5749ec2582b172dfb4.png" alt="Yeojae Yoon"><h3>Yeojae Yoon</h3><p>Digital Circuit <br><small>2026. 04 - Present</small></p><p class="address">202201213 (at) inu.ac.kr</p></section><section class="panel portrait"><img src="assets/e16eeaa285a456b6ad98.jpg" alt="Seoyeon Park"><h3>Seoyeon Park</h3><p>High-Speed &amp; High-Resolution ADC <br><small>2026. 04 - Present</small></p><p class="address">w41 (at) inu.ac.kr</p></section></div></article><footer class="site-footer"><div><img src="assets/f48027a8a628221ca1e1.png" alt="Integrated Circuits Lab"><img src="assets/8ca08c8e9d52f3ff644e.png" alt="Incheon National University"></div><small>© 2026 IC Lab @ INU. All rights reserved.</small></footer></main></body></html>
+<a href="contact.html" >Contact</a></nav></header><article class="catalog"><h1>Researchers</h1><h2 class="section-marker">Graduate Researchers</h2><h2 class="section-marker">Undergraduate Researchers</h2><div class="researcher-grid"><section class="panel portrait lab-rep" id="yoobeen-kim">
+  <div class="member-photo"><img src="assets/8e1f57667f38e56d3d4e.jpg" alt="Yoobeen Kim"><span class="rep-badge" title="Lab Representative"><span aria-hidden="true">&#9733;</span>Lab Rep.</span></div>
+  <div class="member-info"><h3>Yoobeen Kim</h3>
+    <p><span class="detail-icon icon-idea" aria-hidden="true"></span>High-Speed LDO</p>
+    <p><span class="detail-icon icon-calendar" aria-hidden="true"></span>2026. 03 - Present</p>
+    <p class="address"><span class="detail-icon icon-mail" aria-hidden="true"></span>been0317 (at) inu.ac.kr</p>
+  </div>
+</section>
+<section class="panel portrait">
+  <div class="member-photo"><img src="assets/e3c344c04fb382733c32.jpg" alt="Sieun Yu"></div>
+  <div class="member-info"><h3>Sieun Yu</h3>
+    <p><span class="detail-icon icon-idea" aria-hidden="true"></span>Energy-Efficient LDO</p>
+    <p><span class="detail-icon icon-calendar" aria-hidden="true"></span>2026. 03 - Present</p>
+    <p class="address"><span class="detail-icon icon-mail" aria-hidden="true"></span>usa3767 (at) inu.ac.kr</p>
+  </div>
+</section>
+<section class="panel portrait">
+  <div class="member-photo"><img src="assets/150703c94b342724e71d.jpg" alt="Eunjeong Jang"></div>
+  <div class="member-info"><h3>Eunjeong Jang</h3>
+    <p><span class="detail-icon icon-idea" aria-hidden="true"></span>High-Speed &amp; High-Resolution ADC</p>
+    <p><span class="detail-icon icon-calendar" aria-hidden="true"></span>2026. 03 - Present</p>
+    <p class="address"><span class="detail-icon icon-mail" aria-hidden="true"></span>202201230 (at) inu.ac.kr</p>
+  </div>
+</section>
+<section class="panel portrait">
+  <div class="member-photo"><img src="assets/cd5749ec2582b172dfb4.png" alt="Yeojae Yoon"></div>
+  <div class="member-info"><h3>Yeojae Yoon</h3>
+    <p><span class="detail-icon icon-idea" aria-hidden="true"></span>Digital Circuit</p>
+    <p><span class="detail-icon icon-calendar" aria-hidden="true"></span>2026. 04 - Present</p>
+    <p class="address"><span class="detail-icon icon-mail" aria-hidden="true"></span>202201213 (at) inu.ac.kr</p>
+  </div>
+</section>
+<section class="panel portrait">
+  <div class="member-photo"><img src="assets/e16eeaa285a456b6ad98.jpg" alt="Seoyeon Park"></div>
+  <div class="member-info"><h3>Seoyeon Park</h3>
+    <p><span class="detail-icon icon-idea" aria-hidden="true"></span>High-Speed &amp; High-Resolution ADC</p>
+    <p><span class="detail-icon icon-calendar" aria-hidden="true"></span>2026. 04 - Present</p>
+    <p class="address"><span class="detail-icon icon-mail" aria-hidden="true"></span>w41 (at) inu.ac.kr</p>
+  </div>
+</section>
+</div></article><footer class="site-footer"><div><img src="assets/f48027a8a628221ca1e1.png" alt="Integrated Circuits Lab"><img src="assets/8ca08c8e9d52f3ff644e.png" alt="Incheon National University"></div><small>© 2026 IC Lab @ INU. All rights reserved.</small></footer></main></body></html>
