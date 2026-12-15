@@ -17,8 +17,8 @@
 .chip-row .chip-date time{font:inherit;margin-inline-end:.65em}
 .meta .publication-detail{display:inline;line-height:1.65}
 .publication-detail .chip-field{margin-inline-start:.3em}
-.news-list li{grid-template-columns:68px max-content minmax(0,1fr)}
-.news-list li>.badge{width:auto;min-width:0;justify-self:start;padding-inline:9px}
+.news-list li{grid-template-columns:68px 100px minmax(0,1fr)}
+.news-list li>.badge{box-sizing:border-box;width:100%;min-width:0;justify-self:stretch;text-align:center;padding-inline:6px}
 .news-list .news-copy{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;white-space:normal}
 .news-list .news-tags{display:inline-flex;flex-wrap:wrap;gap:4px;font-size:13px}
 .news-tags .chip-field{margin:0}
