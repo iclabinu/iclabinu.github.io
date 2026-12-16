@@ -1,8 +1,9 @@
 /* Keep the oval fixed. Scale the whole portrait inside it. */
 .portrait-frame {
-  display: block;
+  display: flex;
   box-sizing: border-box;
-  position: relative;
+  align-items: center;
+  justify-content: center;
   flex: none;
   width: 116px;
   height: 156px;
@@ -18,70 +19,25 @@
   aspect-ratio: 116 / 156;
   box-shadow: 0 0 12px 5px #87a9c880, 0 0 30px 10px #567da54d;
 }
-.portrait-window {
+/* Round the image itself so the shoulders follow a single ellipse. */
+.portrait-frame > img:only-child {
   display: block;
-  position: absolute;
-  inset: 11px 8px;
-  overflow: hidden;
-  border-radius: 50%;
-  background: white;
-  container-type: size;
-}
-.portrait-window .portrait-row {
-  position: absolute;
-  inset: var(--top) 0 auto;
-  height: var(--photo-height);
-}
-.portrait-frame .portrait-window .portrait-row img {
-  display: block;
-  margin: 0 auto;
-  width: var(--photo-width);
-  height: 100%;
-  object-fit: contain;
+  flex: none;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: auto;
+  margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 0;
+  border-radius: 50%;
   box-shadow: none;
   background: transparent;
+  object-fit: contain;
 }
-/* Use narrow strips of the same source at the edges of the window. */
-.portrait-window::after, .portrait-pi .portrait-window::before,
-.portrait-shin .portrait-row::before, .portrait-shin .portrait-row::after {
-  content: "";
-  position: absolute;
-  background-image: var(--photo);
-  background-repeat: no-repeat;
+.portrait-frame.portrait-shin > img:only-child {
+  width: 86%;
 }
-.portrait-window::after {
-  inset: calc(var(--top) + var(--photo-height) - 0.5px) 0 0;
-  background-size: 100% 400%;
-  background-position: bottom;
-}
-.portrait-pi {
-  --photo: url("a11fe602203e59a7f152.jpg");
-  --photo-width: 100%;
-  --photo-height: 120cqw;
-  --top: 6%;
-}
-.portrait-pi .portrait-window::before {
-  inset: 0 0 auto;
-  height: calc(var(--top) + 0.5px);
-  background-size: 100% 4400%;
-  background-position: top;
-}
-.portrait-shin {
-  --photo: url("ac23cf4c0c7ab7863168.jpg");
-  --photo-width: 82%;
-  --photo-height: 105.42857cqw;
-  --top: 4%;
-}
-.portrait-shin .portrait-row::before, .portrait-shin .portrait-row::after {
-  inset: 0 auto 0 0;
-  width: 9.5%;
-  background-size: 2400% 100%;
-}
-.portrait-shin .portrait-row::after {
-  left: auto;
-  right: 0;
-  background-position: right;
+.portrait-frame.portrait-pi > img:only-child {
+  width: 98%;
 }
